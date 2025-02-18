@@ -14,9 +14,9 @@ import PropertyT.SW as SW
 using PropertyT.SA
 using SCS
 
-N = 4
-HALFRADIUS = 2
-UPPER_BOUND = 0.001
+N = 6
+HALFRADIUS = 1
+UPPER_BOUND = 0.02
 
 # fixes/hacks
 import Groups.KnuthBendix
@@ -83,8 +83,21 @@ G = let G = SpecialAutomorphismGroup(FreeGroup(N + 1))
     )
 end
 
+A = alphabet(G)
+sautf6 = parent(A[word(gens(G,1))[1]].elt)
+A_sautf6 = alphabet(sautf6)
+gens_sautfn_fn_fn = gens(G)
+min_support = []
+for s in gens_sautfn_fn_fn
+    for t in gens_sautfn_fn_fn
+        push!(min_support, s*t)
+    end
+end
+min_support = unique!(vcat(gens_sautfn_fn_fn,min_support))
+
 @info "computing group algebra structure"
-RG, S, sizes = @time PropertyT.group_algebra(G, halfradius = HALFRADIUS)
+# RG, S, sizes = @time PropertyT.group_algebra(G, halfradius = HALFRADIUS)
+RG, S, sizes = @time PropertyT.group_algebra(G, min_support, halfradius = 1)
 
 A = eltype([Groups.λ(1,2)])[]
 for i in 2:N+1
@@ -120,9 +133,17 @@ function Δϱ(i,j)
     return RG(2)-ϱ(i, j)-ϱ⁻(i, j)
 end
 
+Sq = sum(Δ(1,i)*Δ(1,i) for i in 2:N+1)
 Opp = sum(Δ(1,i)*Δ(j,k)+Δ(j,k)*Δ(1,i) for i in 2:N+1, j in 2:N+1, k in 2:N+1 if j!=i && k!=i && j!=k)
 Adj = sum(Δ(1,i)*(Δ(i,k)+Δ(k,i))+(Δ(i,k)+Δ(k,i))*Δ(1,i) for i in 2:N+1, k in 2:N+1 if k!=i)+
       sum(Δ(1,i)*Δ(1,j) for i in 2:N+1, j in 2:N+1 if j!=i)
+
+Sq_r = sum(Δ(i,j)*(Δ(i,j)+Δ(j,i)) for i in 2:N+1, j in 2:N+1 if j!=i)
+Opp_r = sum(Δ(i,j)*Δ(k,l) for i in 2:N+1, j in 2:N+1, k in 2:N+1, l in 2:N+1 if j!=i && k!=i && l!=i && k!=j && l!=j && l!=k)
+Adj_r = sum(Δ(i,j)*(Δ(i,k)+Δ(k,i)+Δ(j,k)+Δ(k,j)) for i in 2:N+1, j in 2:N+1, k in 2:N+1 if j!=i && k!=i && j!=k)
+
+Δ_whole = length(S)*one(RG)-sum(RG(s) for s in S)
+@assert Δ_whole^2 == (Sq+Sq_r)+(Opp+Opp_r)+(Adj+Adj_r)
 
 # Wedderburn symmetrization
 G = StarAlgebras.object(RG)
