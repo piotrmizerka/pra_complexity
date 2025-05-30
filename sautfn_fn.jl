@@ -14,8 +14,8 @@ import PropertyT.SW as SW
 using PropertyT.SA
 using SCS
 
-N = 6
-HALFRADIUS = 1
+N = 4
+HALFRADIUS = 2
 UPPER_BOUND = 0.02
 
 # fixes/hacks
@@ -96,8 +96,8 @@ end
 min_support = unique!(vcat(gens_sautfn_fn_fn,min_support))
 
 @info "computing group algebra structure"
-# RG, S, sizes = @time PropertyT.group_algebra(G, halfradius = HALFRADIUS)
-RG, S, sizes = @time PropertyT.group_algebra(G, min_support, halfradius = 1)
+RG, S, sizes = @time PropertyT.group_algebra(G, halfradius = HALFRADIUS)
+# RG, S, sizes = @time PropertyT.group_algebra(G, min_support, halfradius = 1)
 
 A = eltype([Groups.λ(1,2)])[]
 for i in 2:N+1
