@@ -14,9 +14,10 @@ import PropertyT.SW as SW
 using PropertyT.SA
 using SCS
 
-N = 4
+N = 5
 HALFRADIUS = 2
-UPPER_BOUND = 0.02
+# UPPER_BOUND = 0.02
+UPPER_BOUND = Inf
 
 # fixes/hacks
 import Groups.KnuthBendix
@@ -82,7 +83,6 @@ G = let G = SpecialAutomorphismGroup(FreeGroup(N + 1))
         Groups.domain(one(G)),
     )
 end
-
 
 @info "computing group algebra structure"
 RG, S, sizes = @time PropertyT.group_algebra(G, halfradius = HALFRADIUS)
@@ -186,5 +186,48 @@ function scs_opt(;
     )
 end
 
-JuMP.set_optimizer(model, scs_opt(eps = 1e-6, max_iters = 300000, accel = 50, alpha = 1.95))
-JuMP.optimize!(model)
+# JuMP.set_optimizer(model, scs_opt(eps = 1e-6, max_iters = 300000, accel = 50, alpha = 1.95))
+# JuMP.optimize!(model)
+
+warm = nothing
+let status = JuMP.OPTIMIZE_NOT_CALLED, warm = warm, eps = 1e-10
+    certified, λ = false, 0.0
+    while status ≠ JuMP.OPTIMAL
+        @time status, warm = PropertyT.solve(
+            model,
+            scs_opt(
+                eps = eps,
+                max_iters = N * 10_000,
+                accel = 50,
+                alpha = 1.95,
+            ),
+            warm,
+        )
+
+        @info "reconstructing the solution"
+        Q = @time let wd = wd, Ps = [JuMP.value.(P) for P in varP], eps = 1e-10
+            PropertyT.__droptol!.(Ps, 100eps)
+            Qs = real.(sqrt.(Ps))
+            PropertyT.__droptol!.(Qs, eps)
+
+            PropertyT.reconstruct(Qs, wd)
+        end
+
+        @info "certifying the solution"
+        certified, λ = PropertyT.certify_solution(
+            elt,
+            unit,
+            JuMP.objective_value(model),
+            Q;
+            halfradius = HALFRADIUS,
+            augmented = true,
+        )
+    end
+
+    if certified && λ > 0
+        Κ(λ, S) = round(sqrt(2λ / length(S)), Base.RoundDown; digits = 5)
+        @info "Certified result: $G has property (T):" N λ Κ(λ, S)
+    else
+        @info "Could NOT certify the result:" certified λ
+    end
+end
