@@ -1066,9 +1066,9 @@ version = "7.7.0+0"
 
 [[deps.SymbolicWedderburn]]
 deps = ["AbstractPermutations", "Cyclotomics", "GroupsCore", "LinearAlgebra", "PermutationGroups", "PrecompileTools", "PrettyTables", "Primes", "SparseArrays", "StarAlgebras"]
-git-tree-sha1 = "2844d9dedbbf1b7d3a042b53c15eaba3115dce64"
+git-tree-sha1 = "b8af6a015af0f53195a57d30b52b29a31d7db4a5"
 uuid = "858aa9a9-4c7c-4c62-b466-2421203962a2"
-version = "0.4.0"
+version = "0.4.3"
 
 [[deps.TOML]]
 deps = ["Dates"]

@@ -16,7 +16,6 @@ using SCS
 
 N = 5
 HALFRADIUS = 2
-# UPPER_BOUND = 0.02
 UPPER_BOUND = Inf
 
 # fixes/hacks
@@ -56,23 +55,24 @@ function PropertyT._conj(tt::Letter, g)
 end
 
 # G = SAut(F_N)⋉(F_NxF_N)
-G = let G = SpecialAutomorphismGroup(FreeGroup(N + 1))
+G, trans_alph = let G = SpecialAutomorphismGroup(FreeGroup(N + 1))
     A = alphabet(G)
     _alph = eltype(G)[]
+    trans_alph = Groups.Transvection[]
 
     for i in 2:N+1
         for j in 2:N+1
             i == j && continue
-            g = G([A[Groups.ϱ(j, i)]])
-            h = G([A[Groups.λ(j, i)]])
-            push!(_alph, g, h)
+            ϱji, λji = Groups.ϱ(j, i), Groups.λ(j, i)
+            push!(_alph, G([A[ϱji]]), G([A[λji]]))
+            push!(trans_alph, ϱji, λji)
         end
     end
 
     for i in 2:N+1
-        g = G([A[Groups.ϱ(1, i)]])
-        h = G([A[Groups.λ(1, i)]])
-        push!(_alph, g, h)
+        ϱ1i, λ1i = Groups.ϱ(1, i), Groups.λ(1, i)
+        push!(_alph, G([A[ϱ1i]]), G([A[λ1i]]))
+        push!(trans_alph, ϱ1i, λ1i)
     end
 
     alph = Letter.(_alph)
@@ -81,45 +81,17 @@ G = let G = SpecialAutomorphismGroup(FreeGroup(N + 1))
         alph,
         KnuthBendix.LenLex(Groups.Alphabet(alph)),
         Groups.domain(one(G)),
-    )
+    ), trans_alph
 end
 
 @info "computing group algebra structure"
 RG, S, sizes = @time PropertyT.group_algebra(G, halfradius = HALFRADIUS)
 
-A = eltype([Groups.λ(1,2)])[]
-for i in 2:N+1
-    for j in 2:N+1
-        i == j && continue
-        g = Groups.ϱ(j, i)
-        h = Groups.λ(j, i)
-        push!(A, g, h)
-    end
-end
-for i in 2:N+1
-    g = Groups.ϱ(1, i)
-    h = Groups.λ(1, i)
-    push!(A, g, h)
-end
-
-function λ(i,j)
-    return RG(G([findfirst(==(Groups.λ(i, j)),A)]))
-end
-function ϱ(i,j)
-    return RG(G([findfirst(==(Groups.ϱ(i, j)),A)]))
-end
-function λ⁻(i,j)
-    return RG(inv(G([findfirst(==(Groups.λ(i, j)),A)])))
-end
-function ϱ⁻(i,j)
-    return RG(inv(G([findfirst(==(Groups.ϱ(i, j)),A)])))
-end
-function Δ(i,j)
-    return RG(4)-λ(i, j)-ϱ(i, j)-λ⁻(i, j)-ϱ⁻(i, j)
-end
-function Δϱ(i,j)
-    return RG(2)-ϱ(i, j)-ϱ⁻(i, j)
-end
+λ(i,j) = RG(G([findfirst(==(Groups.λ(i, j)), trans_alph)]))
+λ⁻(i,j) = RG(inv(G([findfirst(==(Groups.λ(i, j)), trans_alph)])))
+ϱ(i,j) = RG(G([findfirst(==(Groups.ϱ(i, j)), trans_alph)]))
+ϱ⁻(i,j) = RG(inv(G([findfirst(==(Groups.ϱ(i, j)), trans_alph)])))
+Δ(i,j) = RG(4)-λ(i, j)-ϱ(i, j)-λ⁻(i, j)-ϱ⁻(i, j)
 
 Opp = sum(Δ(1,i)*Δ(j,k)+Δ(j,k)*Δ(1,i) for i in 2:N+1, j in 2:N+1, k in 2:N+1 if j!=i && k!=i && j!=k)
 
@@ -128,12 +100,6 @@ Adj = sum(Δ(1,i)*(Δ(i,k)+Δ(k,i))+(Δ(i,k)+Δ(k,i))*Δ(1,i) for i in 2:N+1, k 
 Adj_c = sum(Δ(1,i)*Δ(1,j) for i in 2:N+1, j in 2:N+1 if j!=i)
 
 Δ_N = sum(Δ(i,j) for i in 2:N+1, j in 2:N+1 if j!=i)
-
-# Wedderburn symmetrization
-G = StarAlgebras.object(RG)
-P = PermGroup(perm"(2,3)", Perm([1; 1 .+ circshift(1:N, -1)]))
-Σ = Groups.Constructions.WreathProduct(PermGroup(perm"(2,3)"), P)
-act = PropertyT.action_by_conjugation(G, P)
 
 @info "computing WedderburnDecomposition"
 wd = let RG = RG, N = N
@@ -153,6 +119,7 @@ end
 @info wd
 
 elt = 30*Opp + Adj + Adj_c + Δ_N^2;
+# elt = Adj + Adj_c + Δ_N^2;
 unit = sum(Δ(1,i) for i in 2:N+1);
 
 @info "defining optimization problem"
@@ -165,41 +132,23 @@ unit = sum(Δ(1,i) for i in 2:N+1);
     show_progress = true,
 )
 
-function scs_opt(;
-    accel = 10,
-    alpha = 1.5,
-    eps = 1e-9,
-    max_iters = 6_000,
-    verbose = true,
-)
-    return JuMP.optimizer_with_attributes(
-        SCS.Optimizer,
-        "acceleration_lookback" => accel,
-        "acceleration_interval" => max(abs(accel), 1),
-        "alpha" => alpha,
-        "eps_abs" => eps,
-        "eps_rel" => eps,
-        "linear_solver" => SCS.DirectSolver,
-        "max_iters" => max_iters,
-        "warm_start" => true,
-        "verbose" => verbose,
-    )
-end
-
-# JuMP.set_optimizer(model, scs_opt(eps = 1e-6, max_iters = 300000, accel = 50, alpha = 1.95))
-# JuMP.optimize!(model)
-
 warm = nothing
-let status = JuMP.OPTIMIZE_NOT_CALLED, warm = warm, eps = 1e-10
+let status = JuMP.OPTIMIZE_NOT_CALLED, warm = warm, eps = 1e-6
     certified, λ = false, 0.0
     while status ≠ JuMP.OPTIMAL
         @time status, warm = PropertyT.solve(
             model,
-            scs_opt(
-                eps = eps,
-                max_iters = N * 10_000,
-                accel = 50,
-                alpha = 1.95,
+            JuMP.optimizer_with_attributes(
+                SCS.Optimizer,
+                "acceleration_lookback" => 50,
+                "acceleration_interval" => 50,
+                "alpha" => 1.95,
+                "eps_abs" => eps,
+                "eps_rel" => eps,
+                "linear_solver" => SCS.DirectSolver,
+                "max_iters" => N * 10_000,
+                "warm_start" => true,
+                "verbose" => true,
             ),
             warm,
         )
@@ -209,7 +158,6 @@ let status = JuMP.OPTIMIZE_NOT_CALLED, warm = warm, eps = 1e-10
             PropertyT.__droptol!.(Ps, 100eps)
             Qs = real.(sqrt.(Ps))
             PropertyT.__droptol!.(Qs, eps)
-
             PropertyT.reconstruct(Qs, wd)
         end
 
@@ -220,7 +168,7 @@ let status = JuMP.OPTIMIZE_NOT_CALLED, warm = warm, eps = 1e-10
             JuMP.objective_value(model),
             Q;
             halfradius = HALFRADIUS,
-            augmented = true,
+            augmented = true
         )
     end
 
