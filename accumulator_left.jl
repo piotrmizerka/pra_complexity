@@ -13,7 +13,7 @@ import PropertyT.SW as SW
 using PropertyT.SA
 using SCS
 
-N = 3
+N = 5
 HALFRADIUS = 2
 UPPER_BOUND = Inf
 
@@ -29,7 +29,7 @@ gens_G = let
     for i in 2:N+1
         for j in 2:N+1
             i == j && continue
-            push!(result, ϱ(i,j), λ(i,j))
+            push!(result, λ(i,j), ϱ(i,j))
         end
     end
 
@@ -39,7 +39,6 @@ gens_G = let
 
     result
 end
-
 
 @info "computing group algebra structure"
 RG, S, sizes = @time PropertyT.group_algebra(ambient_group, gens_G, halfradius = HALFRADIUS)
@@ -54,7 +53,7 @@ function PropertyT._conj(
 end
 
 function PropertyT._flip(t::Groups.Transvection, g::Groups.GroupElement)
-    (isone(g) || t.i == 1) && return t
+    isone(g) && return t
     return Groups.Transvection(t.id === :ϱ ? :λ : :ϱ, t.i, t.j, t.inv)
 end
 
@@ -63,8 +62,11 @@ function PropertyT._conj(
     x::Groups.Constructions.DirectPowerElement,
 )
     @assert Groups.order(Int, parent(x).group) == 2
-    t.i == 1 && return t
+
+    t.i == 1 && return ifelse(isone(x.elts[t.j-1]), t, inv(t))
+
     i, j = t.i-1, t.j-1
+
     if j >= 1
         t = ifelse(isone(x.elts[i] * x.elts[j]), t, inv(t))
         return PropertyT._flip(t, x.elts[i])
@@ -96,10 +98,10 @@ end
 
 Opp = sum(Δ_c(1,i)*Δ_n(j,k)+Δ_n(j,k)*Δ_c(1,i) for i in 2:N+1, j in 2:N+1, k in 2:N+1 if j!=i && k!=i && j!=k)
 Adj = sum(Δ_c(1,i)*(Δ_n(i,k)+Δ_n(k,i))+(Δ_n(i,k)+Δ_n(k,i))*Δ_c(1,i) for i in 2:N+1, k in 2:N+1 if k!=i)
-Adj_c = sum(Δ_c(1,i)*Δ_c(1,j) for i in 2:N+1, j in 2:N+1 if j!=i)
+Adj_C = sum(Δ_c(1,i)*Δ_c(1,j) for i in 2:N+1, j in 2:N+1 if j!=i)
 Δ_N = sum(Δ_n(i,j) for i in 2:N+1, j in 2:N+1 if j!=i)
 
-elt = Opp + Adj + Adj_c + Δ_N^2;
+elt = Opp + Adj + Adj_C + Δ_N^2;
 unit = sum(Δ_c(1,i) for i in 2:N+1);
 
 @info "defining optimization problem"
@@ -154,7 +156,7 @@ let status = JuMP.OPTIMIZE_NOT_CALLED, warm = warm, eps = 1e-6
 
     if certified && λ > 0
         Κ(λ, S) = round(sqrt(2λ / length(S)), Base.RoundDown; digits = 5)
-        @info "Certified result: $G has property (T):" N λ Κ(λ, S)
+        @info "Certified result: G has property (T):" N λ Κ(λ, S)
     else
         @info "Could NOT certify the result:" certified λ
     end
