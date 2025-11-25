@@ -13,8 +13,8 @@ import PropertyT.SW as SW
 using PropertyT.SA
 using SCS
 
-N = 5
-HALFRADIUS = 2
+N = 3
+HALFRADIUS = 1
 UPPER_BOUND = Inf
 
 ambient_group = SpecialAutomorphismGroup(FreeGroup(N + 1))
@@ -40,9 +40,19 @@ gens_G = let
     result
 end
 
-
 @info "computing group algebra structure"
 RG, S, sizes = @time PropertyT.group_algebra(ambient_group, gens_G, halfradius = HALFRADIUS)
+
+# G = StarAlgebras.object(RG)
+#     P = PermGroup(perm"(2,3)", Perm([1; 1 .+ circshift(1:N, -1)]))
+#     Σ = Groups.Constructions.WreathProduct(PermGroup(perm"(1,2)"), P)
+#     act = PropertyT.action_by_conjugation(G, Σ)
+
+# length(collect(Σ))
+#     σ = collect(Σ)[10] 
+# gens_G
+# g = gens_G[17]  
+# SW.action(act, σ, g)
 
 @info "computing WedderburnDecomposition"
 wd = let RG = RG, N = N
@@ -69,7 +79,7 @@ Adj_c = sum(Δ(1,i)*Δ(1,j) for i in 2:N+1, j in 2:N+1 if j!=i)
 Δ_N = sum(Δ(i,j) for i in 2:N+1, j in 2:N+1 if j!=i)
 
 elt = 30*Opp + Adj + Adj_c + Δ_N^2;
-# elt = Adj + Adj_c + Δ_N^2;
+# elt = Opp + Adj + Adj_c + Δ_N^2;
 unit = sum(Δ(1,i) for i in 2:N+1);
 
 @info "defining optimization problem"

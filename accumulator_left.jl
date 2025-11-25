@@ -13,8 +13,8 @@ import PropertyT.SW as SW
 using PropertyT.SA
 using SCS
 
-N = 5
-HALFRADIUS = 2
+N = 3
+HALFRADIUS = 1
 UPPER_BOUND = Inf
 
 ambient_group = SpecialAutomorphismGroup(FreeGroup(N + 1))
@@ -75,6 +75,17 @@ function PropertyT._conj(
         return t
     end
 end
+
+# G = StarAlgebras.object(RG)
+#     P = PermGroup(perm"(1,2)", Perm(circshift(1:N, -1)))
+#     Σ = Groups.Constructions.WreathProduct(PermGroup(perm"(1,2)"), P)
+#     act = PropertyT.action_by_conjugation(G, Σ)
+
+# length(collect(Σ))
+# σ = collect(Σ)[10] 
+# gens_G
+# g = gens_G[2]  
+# SW.action(act, σ, g)
 
 @info "computing WedderburnDecomposition"
 wd = let RG = RG, N = N
