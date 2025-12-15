@@ -1,4 +1,4 @@
-# Replication details for "TOFILL"
+# Replication details for "Sampling elements of a finite group: efficiency of the Product Replacement Algorithm with accumulator" by M. Marcinkowski and P. Mizerka
 
 This code was used to obtain TOFLL and TOFILL from TOFILL.
 
