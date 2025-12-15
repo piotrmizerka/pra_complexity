@@ -26,7 +26,7 @@ L\_{0j}
 \quad \text{for } j\in\{2,\ldots,k+1\}.
 $$
 
-Let $\Delta\_k=|S|-\sum_{s\in S}$, where $S$ is the generating set of $G=\text{A}\_k, \text{LA}\_k$ as above, including the iverses as well. We consider the following summands of $\Delta\_k^2$: $\mathrm{Adj}\_k^C$, $\mathrm{Adj}\_k^{CN}$, $\mathrm{Opp}\_k^{CN}$, $\Delta\_k^N$, and $\Delta\_k^C$ as defined in ODNOSNIK. 
+Let $\Delta\_k=|S|-\sum_{s\in S}s$, where $S$ is the generating set of $G=\text{A}\_k, \text{LA}\_k$ as above, including the inverses as well. We consider the following summands of $\Delta\_k^2$: $\mathrm{Adj}\_k^C$, $\mathrm{Adj}\_k^{CN}$, $\mathrm{Opp}\_k^{CN}$, $\Delta\_k^N$, and $\Delta\_k^C$ as defined in ODNOSNIK. 
 
 This code can be used to provide rogorous proofs that the following elements of $\mathbb{R}G$ are sum of hermitian squares:
 
