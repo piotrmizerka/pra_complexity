@@ -1,6 +1,6 @@
 # Replication details for "Sampling elements of a finite group: efficiency of the Product Replacement Algorithm with accumulator" by M. Marcinkowski and P. Mizerka
 
-This code was used to obtain TOFLL and TOFILL from TOFILL.
+This code was used to obtain Lemma 5.1 and the computational part of Theorem 5.2 from TOFILL.
 
 Let $\mathrm{A}\_k$ be the *accumulator group* for
 $\mathrm{SAut}(F\_{k+1})$, the special automorphism group of the free group
