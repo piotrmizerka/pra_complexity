@@ -2,7 +2,7 @@
 
 julia_version = "1.11.2"
 manifest_format = "2.0"
-project_hash = "e93a070b26d5d005405c5fcc896d50053eadf46c"
+project_hash = "fe4927926ce03781ecd126b4fd36fa449bec34a6"
 
 [[deps.AbstractPermutations]]
 deps = ["GroupsCore"]
