@@ -62,6 +62,7 @@ unit = (induction_base ? Δ_C : Δ_N + Δ_C);
 # Certify the precomputed solution or solve from scratch and certify
 if precomputed # certification only
     # Load the precomputed solution
+    using Serialization
     solution_path = (induction_base ? "../precomputed_solutions/a5_lemma_5_1.sjl" : "../precomputed_solutions/a5_theorem_5_2.sjl")
     solution_dict = deserialize(solution_path)
     λ_approx, Q_approx = solution_dict["λ"], solution_dict["Q"]
