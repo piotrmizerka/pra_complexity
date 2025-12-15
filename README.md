@@ -75,7 +75,7 @@ Note that this step needs to be executed only once per installation.
 
 ## Running actual replication
 
-Our scripts perform the necessary optimizations to find such sums of squares decomposition. In all the execution commands below, there is a possibility to calculate the desired sum of squares decomposition from the already precomputed solution which shall substantially reduce the execution time (we skip in these cases solving the semi-definite optimization problem and focus on the *certification* procedure only, see section 7 in our paper). In the case you choose using the precomputed solution, it is necessary to download them from [Zenodo](TO FILL) since we have not uploaded them on GitHub due to its memory constraints.
+Our scripts perform the necessary optimizations to find such sums of squares decomposition. In all the execution commands below, there is a possibility to calculate the desired sum of squares decomposition from the already precomputed solution which shall substantially reduce the execution time (we skip in these cases solving the semi-definite optimization problem and focus on the *certification* procedure only, see section 7 in our paper). In the case you choose using the precomputed solution, it is necessary to download them from [Zenodo](TO FILL) since we have not uploaded them on GitHub due to its memory constraints. The precomputed solutions must not be changed their filenames and they have to be placed in `precomputed_solutions` folder.
 
 In order to compute everything from scratch, set the `precomputed` flag to `false`. In the case you wish to use the precomputed solutions, set `precomputed` to `true`.
 
