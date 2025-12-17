@@ -11,6 +11,7 @@ using PropertyT
 using PropertyT.PG
 import PropertyT.SW as SW
 using PropertyT.SA
+using Serialization
 using SCS
 
 induction_base = parse(Bool, ARGS[1])

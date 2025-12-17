@@ -11,13 +11,14 @@ using PropertyT
 using PropertyT.PG
 import PropertyT.SW as SW
 using PropertyT.SA
+using Serialization
 using SCS
 
 induction_base = parse(Bool, ARGS[1])
 precomputed = parse(Bool, ARGS[2])
 
-k = 3
-HALFRADIUS = 1
+k = 5
+HALFRADIUS = 2
 UPPER_BOUND = Inf
 
 ambient_group = SpecialAutomorphismGroup(FreeGroup(k + 1))
@@ -57,7 +58,7 @@ Opp_CN = sum(Δ(1,i)*Δ(j,l)+Δ(j,l)*Δ(1,i) for i in 2:k+1, j in 2:k+1, l in 2:
 Δ_C = sum(Δ(1,i) for i in 2:k+1);
 
 elt = (induction_base ? Adj_C + Adj_CN + Opp_CN + Δ_N^2 : (Δ_N + Δ_C)^2)
-unit = (induction_base ? Δ_C : Δ_N + Δ_C);
+unit = Δ_N + Δ_C;
 
 # Certify the precomputed solution or solve from scratch and certify
 if precomputed # certification only
