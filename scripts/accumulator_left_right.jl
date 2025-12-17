@@ -63,8 +63,9 @@ unit = Δ_N + Δ_C;
 # Certify the precomputed solution or solve from scratch and certify
 if precomputed # certification only
     # Load the precomputed solution
-    using Serialization
-    solution_path = (induction_base ? "../precomputed_solutions/a5_lemma_5_1.sjl" : "../precomputed_solutions/a5_theorem_5_2.sjl")
+    induction_base_path = normpath(joinpath(@__DIR__, "../precomputed_solutions/a5_lemma_5_1.sjl"))
+    case_5_path = normpath(joinpath(@__DIR__, "../precomputed_solutions/a5_theorem_5_2.sjl"))
+    solution_path = (induction_base ? induction_base_path : case_5_path)
     solution_dict = deserialize(solution_path)
     λ_approx, Q_approx = solution_dict["λ"], solution_dict["Q"]
     # Certify it
