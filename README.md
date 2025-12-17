@@ -31,7 +31,7 @@ Let $\Delta\_k=|S|-\sum_{s\in S}s$, where $S$ is the generating set of $G=\text{
 This code can be used to provide rogorous proofs that the following elements of $\mathbb{R}G$ are sum of hermitian squares:
 
 $$
-\mathrm{Adj}\_5^C+\mathrm{Adj}\_5^{CN}+\mathrm{Opp}\_5^{CN}+(\Delta\_5^N)^2-\lambda\_5\Delta\_5^C\quad\quad\text{(Lemma 5.1)}
+\mathrm{Adj}\_5^C+\mathrm{Adj}\_5^{CN}+\mathrm{Opp}\_5^{CN}+(\Delta\_5^N)^2-\lambda\_5\Delta\_5\quad\quad\text{(Lemma 5.1)}
 $$
 
 and
