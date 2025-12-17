@@ -81,14 +81,14 @@ In order to compute everything from scratch, set the `precomputed` flag to `fals
 
 The following command need to be executed in the terminal in `pra_complexity` folder in order to replicate the results of Lemma 5.1 (set `induction_base` to `true`) and Theorem 5.2 (set `induction_base` to `false`) respectively:
 ```bash
-julia --project=. ./accumulator_left_right.jl induction_base precomputed
+julia --project=. ./scripts/accumulator_left_right.jl induction_base precomputed
 ```
 
 In order to replicate the analogous results for $G=\mathrm{LA}_5$, execute
 ```bash
-julia --project=. ./accumulator_left.jl induction_base precomputed
+julia --project=. ./scripts/accumulator_left.jl induction_base precomputed
 ```
 
-The running time of the script will be approximately `??` and `??` minutes on a standard laptop computer for the $\text{A}\_5$ case and `precomputed` set to `true` and `false` respectively. In the case $\text{LA}\_5$, the corresponding execution times are `??` and `??` minutes.
+The minimum amount of 32GB of RAM to run the replications with `precomputed` set to `true` is required. The running time of the script will be approximately `100` and `??` minutes on a standard laptop computer for the $\text{A}\_5$ case and `precomputed` set to `true` and `false` respectively. In the case $\text{LA}\_5$, the corresponding execution times are `45` and `??` minutes.
 
 There is also a possibility to run all the necessary operations in the Jupyter notebooks contained in the [notebooks](./notebooks) folder. The notebooks contain the necessary procedures for $G=\mathrm{A}\_k$ and $G=\mathrm{LA}\_k$ (the `induction_base` and `precomputed` flags have been moved to the notebooks and must be altered accoringly in the place indicated). You can run them using IJulia.
