@@ -26,21 +26,19 @@ L\_{0j}
 \quad \text{for } j\in\{2,\ldots,k+1\}.
 $$
 
-Let $\Delta\_k=|S|-\sum_{s\in S}s$, where $S$ is the generating set of $G=\text{A}\_k, \text{LA}\_k$ as above, including the inverses as well. We consider the following summands of $\Delta\_k^2$: $\mathrm{Adj}\_k^C$, $\mathrm{Adj}\_k^{CN}$, $\mathrm{Opp}\_k^{CN}$, $\Delta\_k^N$, and $\Delta\_k^C$ as defined in ODNOSNIK. 
+Let $\Delta\_k=|S|-\sum_{s\in S}s$, where $S$ is the generating set of $G=\text{A}\_k, \text{LA}\_k$ as above, including the inverses as well. We consider the following summands of $\Delta\_k^2$: $\mathrm{Adj}\_k^C$, $\mathrm{Adj}\_k^{CN}$, $\mathrm{Opp}\_k^{CN}$, $\Delta\_k^N$, and $\Delta\_k^C$ as defined in subsection 5.1. 
 
-This code can be used to provide rogorous proofs that the following elements of $\mathbb{R}G$ are sum of hermitian squares:
+This code can be used to provide rogorous proofs that for $G=\{\mathrm{A}\_5,\mathrm{LA}\_5\}$ the following elements of $\mathbb{R}G$ are sum of hermitian squares:
 
 $$
-\mathrm{Adj}\_5^C+\mathrm{Adj}\_5^{CN}+\mathrm{Opp}\_5^{CN}+(\Delta\_5^N)^2-\lambda\_5\Delta\_5\quad\quad\text{(Lemma 5.1)}
+\mathrm{Adj}\_5^C+\mathrm{Adj}\_5^{CN}+\mathrm{Opp}\_5^{CN}+(\Delta\_5^N)^2-1.41\Delta\_5\quad\quad\text{(Lemma 5.1)}
 $$
 
 and
 
 $$
-\Delta\_5^2-\lambda\_5'\Delta\_5\quad\quad\text{(second part of Theorem 5.2)}.
+\Delta\_5^2-1.41\Delta\_5\quad\quad\text{(second part of Theorem 5.2)}.
 $$
-
-The constants $\lambda\_5$ and $\lambda\_5'$ are equal to $1.74$ and $1.28$ for $G=\mathrm{A}\_5$ and to $??$ and $??$ for $G=\mathrm{LA}\_5$.
 
 For the computations we used julia in version `1.11.2`. For the implementation of the scripts we used the following packages of M. Kaluba: TOFILL. The numerical approximation was performed with [`JuMP`](TOFILL) and [`SCS`](TOFILL).
 
