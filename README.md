@@ -26,7 +26,7 @@ L\_{0j}
 \quad \text{for } j\in\{2,\ldots,k+1\}.
 $$
 
-Let $\Delta\_k=|S|-\sum_{s\in S}s$, where $S$ is the generating set of $G=\text{A}\_k, \text{LA}\_k$ as above, including the inverses as well. We consider the following summands of $\Delta\_k^2$: $\mathrm{Adj}\_k^C$, $\mathrm{Adj}\_k^{CN}$, $\mathrm{Opp}\_k^{CN}$, $\Delta\_k^N$, and $\Delta\_k^C$ as defined in subsection 5.1. 
+Let $\Delta\_k=|S|-\sum_{s\in S}s$, where $S$ is the generating set of $G=\text{A}\_k, \text{LA}\_k$ as above, including the inverses as well. We consider the following summands of $\Delta\_k^2$: $\mathrm{Adj}\_k^C$, $\mathrm{Adj}\_k^{CN}$, $\mathrm{Opp}\_k^{CN}$, and $(\Delta\_k^N)^2$ as defined in subsection 5.1. 
 
 This code can be used to provide rogorous proofs that for $G=\{\mathrm{A}\_5,\mathrm{LA}\_5\}$ the following element of $\mathbb{R}G$ is a sum of hermitian squares:
 
