@@ -1,4 +1,4 @@
-# Replication details for "Sampling elements of a finite group: efficiency of the Product Replacement Algorithm with accumulator" by M. Marcinkowski and P. Mizerka
+# Replication details for "Sampling elements of a finite group: efficiency of the Product Replacement Algorithm with accumulator"
 
 This code was used to obtain Lemma 5.1 from TOFILL.
 
@@ -53,7 +53,7 @@ juliaup add 1.11.2
 ```
 
 ## Obtaining code
-To obtain the code for the replication, you can either download it directly from [Zenodo](TO FILL), or use git for this. In the latter case, first clone this repository via
+To obtain the code for the replication, you can either download it directly from [Zenodo](https://zenodo.org/records/17981235), or use git for this. In the latter case, first clone this repository via
 ```bash
 git clone https://github.com/piotrmizerka/pra_complexity.git
 ```
@@ -73,7 +73,7 @@ Note that this step needs to be executed only once per installation.
 
 ## Running actual replication
 
-Our scripts perform the necessary optimizations to find such sums of squares decomposition. In all the execution commands below, there is a possibility to calculate the desired sum of squares decomposition from the already precomputed solution which shall substantially reduce the execution time (we skip in these cases solving the semi-definite optimization problem and focus on the *certification* procedure only, see section 7 in our paper). In the case you choose using the precomputed solution, it is necessary to download them from [Zenodo](TO FILL) since we have not uploaded them on GitHub due to its memory constraints. The precomputed solutions must not be changed their filenames and they have to be placed in `precomputed_solutions` folder.
+Our scripts perform the necessary optimizations to find such sums of squares decomposition. In all the execution commands below, there is a possibility to calculate the desired sum of squares decomposition from the already precomputed solution which shall substantially reduce the execution time (we skip in these cases solving the semi-definite optimization problem and focus on the *certification* procedure only, see section 7 in our paper). In the case you choose using the precomputed solution, it is necessary to download them from [Zenodo](https://zenodo.org/records/17981235) since we have not uploaded them on GitHub due to its memory constraints. The precomputed solutions must not be changed their filenames and they have to be placed in `precomputed_solutions` folder.
 
 In order to compute everything from scratch, set the `precomputed` flag to `false`. In the case you wish to use the precomputed solutions, set `precomputed` to `true`.
 
