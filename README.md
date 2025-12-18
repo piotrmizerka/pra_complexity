@@ -1,6 +1,6 @@
 # Replication details for "Sampling elements of a finite group: efficiency of the Product Replacement Algorithm with accumulator" by M. Marcinkowski and P. Mizerka
 
-This code was used to obtain Lemma 5.1 and the computational part of Theorem 5.2 from TOFILL.
+This code was used to obtain Lemma 5.1 from TOFILL.
 
 Let $\mathrm{A}\_k$ be the *accumulator group* for
 $\mathrm{SAut}(F\_{k+1})$, the special automorphism group of the free group
@@ -28,19 +28,19 @@ $$
 
 Let $\Delta\_k=|S|-\sum_{s\in S}s$, where $S$ is the generating set of $G=\text{A}\_k, \text{LA}\_k$ as above, including the inverses as well. We consider the following summands of $\Delta\_k^2$: $\mathrm{Adj}\_k^C$, $\mathrm{Adj}\_k^{CN}$, $\mathrm{Opp}\_k^{CN}$, $\Delta\_k^N$, and $\Delta\_k^C$ as defined in subsection 5.1. 
 
-This code can be used to provide rogorous proofs that for $G=\{\mathrm{A}\_5,\mathrm{LA}\_5\}$ the following elements of $\mathbb{R}G$ are sum of hermitian squares:
+This code can be used to provide rogorous proofs that for $G=\{\mathrm{A}\_5,\mathrm{LA}\_5\}$ the following element of $\mathbb{R}G$ is a sum of hermitian squares:
 
 $$
-\mathrm{Adj}\_5^C+\mathrm{Adj}\_5^{CN}+\mathrm{Opp}\_5^{CN}+(\Delta\_5^N)^2-1.41\Delta\_5\quad\quad\text{(Lemma 5.1)}
+\mathrm{Adj}\_5^C+\mathrm{Adj}\_5^{CN}+\mathrm{Opp}\_5^{CN}+(\Delta\_5^N)^2-1.41\Delta\_5\quad\quad\text{(Lemma 5.1)}.
 $$
 
-and
+For the computations we used julia in version `1.11.2`. 
 
-$$
-\Delta\_5^2-1.41\Delta\_5\quad\quad\text{(second part of Theorem 5.2)}.
-$$
-
-For the computations we used julia in version `1.11.2`. For the implementation of the scripts we used the following packages of M. Kaluba: TOFILL. The numerical approximation was performed with [`JuMP`](TOFILL) and [`SCS`](TOFILL).
+For the implementation of the scripts we used the following packages (some used by the other ones): 
+- [`Groups.jl`](https://github.com/kalmarek/Groups.jl), [`StarAlgebras.jl`](https://github.com/JuliaAlgebra/StarAlgebras.jl), [`SymbolicWedderburn.jl`](https://github.com/kalmarek/SymbolicWedderburn.jl) - for modelling of algebra, 
+- [`JuMP.jl`](https://jump.dev/) and [`SCS`](https://github.com/cvxgrp/scs) - for the numerical approximation,
+- [`IntervalArithmetic.jl`](https://github.com/JuliaIntervals/IntervalArithmetic.jl) - for computations in interval arithmetic which provide rigor, 
+- [`PropertyT.jl`](https://github.com/kalmarek/PropertyT.jl) - a package which wraps many useful procedures and provides interface to the study of spectral gaps of Laplacians of groups.
 
 ## Getting Julia 1.11.2
 
@@ -77,16 +77,16 @@ Our scripts perform the necessary optimizations to find such sums of squares dec
 
 In order to compute everything from scratch, set the `precomputed` flag to `false`. In the case you wish to use the precomputed solutions, set `precomputed` to `true`.
 
-The following command need to be executed in the terminal in `pra_complexity` folder in order to replicate the results of Lemma 5.1 (set `induction_base` to `true`) and Theorem 5.2 (set `induction_base` to `false`) respectively:
+The following command need to be executed in the terminal in `pra_complexity` folder in order to replicate the result of Lemma 5.1:
 ```bash
-julia --project=. ./scripts/accumulator_left_right.jl induction_base precomputed
+julia --project=. ./scripts/accumulator_left_right.jl precomputed
 ```
 
 In order to replicate the analogous results for $G=\mathrm{LA}_5$, execute
 ```bash
-julia --project=. ./scripts/accumulator_left.jl induction_base precomputed
+julia --project=. ./scripts/accumulator_left.jl precomputed
 ```
 
-The minimum amount of 32GB of RAM to run the replications with `precomputed` set to `false` is required. The running time of the script will be approximately `105` and `50` minutes on a standard laptop computer for the $\text{A}\_5$ case and `precomputed` set to `false` and $\text{A}\_5$ and $\text{LA}\_5$ respectively. In the case `precomputed` is set to `true`, the corresponding execution times constitute a few minutes.
+The minimum amount of 32GB of RAM to run the replications with `precomputed` set to `false` is required. In such a case, the running time of the script will be approximately `105` and `50` minutes on a standard laptop computer for $\text{A}\_5$ and $\text{LA}\_5$ respectively. In the case `precomputed` is set to `true`, the corresponding execution times constitute a few minutes.
 
-There is also a possibility to run all the necessary operations in the Jupyter notebooks contained in the [notebooks](./notebooks) folder. The notebooks contain the necessary procedures for $G=\mathrm{A}\_k$ and $G=\mathrm{LA}\_k$ (the `induction_base` and `precomputed` flags have been moved to the notebooks and must be altered accoringly in the place indicated). You can run them using IJulia.
+There is also a possibility to run all the necessary operations in the Jupyter notebooks contained in the [notebooks](./notebooks) folder. The notebooks contain the necessary procedures for $G=\mathrm{A}\_k$ and $G=\mathrm{LA}\_k$ (the `precomputed` flag has been moved to the notebooks and must be altered accoringly in the place indicated). You can run them using [IJulia](https://julialang.github.io/IJulia.jl/stable/).
