@@ -14,8 +14,7 @@ using PropertyT.SA
 using Serialization
 using SCS
 
-induction_base = parse(Bool, ARGS[1])
-precomputed = parse(Bool, ARGS[2])
+precomputed = parse(Bool, ARGS[1])
 
 k = 5
 HALFRADIUS = 2
@@ -57,16 +56,13 @@ Opp_CN = sum(Δ(1,i)*Δ(j,l)+Δ(j,l)*Δ(1,i) for i in 2:k+1, j in 2:k+1, l in 2:
 Δ_N = sum(Δ(i,j) for i in 2:k+1, j in 2:k+1 if j!=i);
 Δ_C = sum(Δ(1,i) for i in 2:k+1);
 
-elt = (induction_base ? Adj_C + Adj_CN + Opp_CN + Δ_N^2 : (Δ_N + Δ_C)^2)
+elt = Adj_C + Adj_CN + Opp_CN + Δ_N^2
 unit = Δ_N + Δ_C;
 
 # Certify the precomputed solution or solve from scratch and certify
 if precomputed # certification only
     # Load the precomputed solution
-    induction_base_path = normpath(joinpath(@__DIR__, "../precomputed_solutions/a5_lemma_5_1.sjl"))
-    case_5_path = normpath(joinpath(@__DIR__, "../precomputed_solutions/a5_theorem_5_2.sjl"))
-    solution_path = (induction_base ? induction_base_path : case_5_path)
-    solution_dict = deserialize(solution_path)
+    solution_dict = deserialize(normpath(joinpath(@__DIR__, "../precomputed_solutions/a5_lemma_5_1.sjl")))
     λ_approx, Q_approx = solution_dict["λ"], solution_dict["Q"]
     # Certify it
     certified, λ = PropertyT.certify_solution(
