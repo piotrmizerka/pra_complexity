@@ -112,7 +112,7 @@ else # solving from scratch
     )
     # Solving the SDP
     warm = nothing
-    let status = JuMP.OPTIMIZE_NOT_CALLED, warm = warm, eps = 1e-6
+    let status = JuMP.OPTIMIZE_NOT_CALLED, warm = warm, eps = 1e-8
         certified, λ = false, 0.0
         while status ≠ JuMP.OPTIMAL
             @time status, warm = PropertyT.solve(
